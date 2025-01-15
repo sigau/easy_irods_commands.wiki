@@ -22,18 +22,18 @@ This will create a virtualenv with all the dependencies installed and not intera
 
 **For Windows users** : You can double click on **gui_easicmd_windows_launcher.bat** it will create the virtual environement and run the graphical version of easicmd using the api. You now have a clikable launcher for the graphical version of easicmd.(It's possible that when you double click on the bat it open notepad, you need to associate the opening of a .ps1 file with powershell or just close the notepad, which will trigger execution of the script ).
 
+# Run the script 
 ## COMMAND LINE OR GRAPHICAL USER INTERFACE (GUI)
 - ./api_easicmd.py --> run the command line version
 - ./api_gui_easicmd.py --> launch the GUI version
 
-# First time running 
 ## First time running api_easicmd.py or api_gui_easicmd.py
 **Fill in the irods configuration info** : 
 The first time you run the script it will ask you to fill in the iRODS configuration information (host, port, user, zone) and the script will save it in a \~/.easicmd_config/.easicmd.info file. It will also ask you for your password, which can be saved (and encrypted) with a local key (\~/.easicmd_config/.easicmd.psw and \~/.easicmd_config/.easicmd.key) so that you can use it later without having to retype it (as icommands do) or not remember it and have to retype it each time you run the script. 
 
 # Requirements
 ## Requirements for api_easicmd.py and api_gui_easicmd.py
-The api_easicmd.py and api_gui_easicmd.py scripts represent updated versions that no longer rely on icommands. They are built upon the iRODS Python API, eliminating the necessity to adjust icommand clients when the server undergoes an iRODS version update. These upgraded scripts are compatible with Linux, Mac, and Windows operating systems. [First time running the script](#first-time-running-api_easicmdpy-or-api_gui_easicmdpy).
+The api_easicmd.py and api_gui_easicmd.py scripts represent updated versions that no longer rely on icommands. They are built upon the iRODS Python API, eliminating the necessity to adjust icommand clients when the server undergoes an iRODS version update. These upgraded scripts are compatible with Linux, Mac, and Windows operating systems.
 
 ## Requirements for easicmd.py and gui_easicmd.py (obsolete only for the leagcy version):
 The easicmd.py and gui_easicmd.py scripts require the icommand to be in your system's path. These scripts are compatible with Linux and Mac operating systems, provided the icommand is accessible through the system path.
