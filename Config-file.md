@@ -1,4 +1,4 @@
-## FILES CREATED BY THE SCRIPT
+# FILES CREATED BY THE SCRIPT
 
 The script will create the first time you use it different files in your **$home-folder/.easicmd_config**:
 - ~/.easicmd_config/.easicmd_irods_additional_path_save.pkl : That contain all the additional path allowing you to use the autocompletion on irods folder not in your /zone/home/user (it will be updated automatically after every operation on additional path)
