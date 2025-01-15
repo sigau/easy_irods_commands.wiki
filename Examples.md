@@ -526,6 +526,7 @@ switch to rods_tempZone_5590
 
 ## ADD TO THE LIST OF COLLECTION AN ADDITIONAL PATH (only with legacy version)
 **(this is done automatically when you use the version based on the python api, with this one all the folders/files on which you have rights are taken into account and not only those descending from your home folder when you use the script for the first time or when you click on update. )**
+
 If you're using an irods folder that isn't descendants of your irods home it won't show by default with easicmd. For that you need to add the full path to this folder by using the command easicmd.py **add_path** or use the **add additional path** wih the gui. These commands can be usefull if your working on a project with other people and have a commun folder not in your home. Additionally, if you have a shared folder, you can use this command to update the folder list. To improve performance, the folder list is stored in a .pkl file [~/.irods_collection_save.pkl] so that it doesn't have to be recalculated every time the command is run. However, this can be a limitation when multiple users need access to the same folder list. To overcome this limitation, you can create a symlink for each user from their local ~/.irods_collection_save.pkl file to a common file that can be accessed by all users.
 
 
