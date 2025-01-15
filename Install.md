@@ -23,7 +23,7 @@ This will create a virtualenv with all the dependencies installed and not intera
 **For Windows users** : You can double click on **gui_easicmd_windows_launcher.bat** it will create the virtual environement and run the graphical version of easicmd using the api. You now have a clikable launcher for the graphical version of easicmd.(It's possible that when you double click on the bat it open notepad, you need to associate the opening of a .ps1 file with powershell or just close the notepad, which will trigger execution of the script ).
 
 # Run the script 
-## COMMAND LINE OR GRAPHICAL USER INTERFACE (GUI)
+## Command line or graphical user interface (GUI)
 - ./api_easicmd.py --> run the command line version
 - ./api_gui_easicmd.py --> launch the GUI version
 
