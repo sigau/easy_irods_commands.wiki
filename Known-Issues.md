@@ -1,4 +1,4 @@
-# Known Issues
+
 ## Rendering issue with conda
 If you open the graphical user interface (GUI) within a conda environment, you might encounter a display problem where the interface doesn't appear correctly. This issue is a recognized rendering issue between conda and CustumTkinter, resulting in buttons with jagged edges (or worse in MacOS).
 
