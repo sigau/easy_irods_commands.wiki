@@ -1,22 +1,21 @@
-## Examples 
 **To simplify when we talk about irods file it refer to data_object and irods folder to collection.**
 
-### BUILD_DICO_META : CREATE A DICTIONARY OF METADATA IN YOUR LOCAL HOME
+## BUILD_DICO_META : CREATE A DICTIONARY OF METADATA IN YOUR LOCAL HOME
 This command create a file (*.irods_metadata_local_save.pkl*) in your local home folder. This usefull because to have the autocompletion when working on metadata you have to loop on all your file that can be very timeconsumming when you have many or have to do it many time. This dictionary will be update when you add new metadata. 
 The good pratice would be to create this dictionnary before puting any data on irods or if you already have data on irods with metadata associated you can run this command and wait that the dictionary is built.
 
 ```
-### BUILD THE DICTIONARY IN LOCAL TO ACCES AUTOCOMPLETION ON METADATA
+## BUILD THE DICTIONARY IN LOCAL TO ACCES AUTOCOMPLETION ON METADATA
 $ ./easicmd.py build_dico_meta
 Dictionary have been save in /beegfs/home/gdebaecker/.irods_metadata_local_save.pkl
 ```
-### PUSH : PUT LOCAL DATA ON IRODS
+## PUSH : PUT LOCAL DATA ON IRODS
 To put a data (file or folder) on irods you just have to give a path to the data. Then you will be asked where in irods you want to put it. 
 When you use **push** to upload data the sha256 is calculated and stock in the icat (option -K in iput).
 After "pushing" your data on irods you will be asked if you want to add metadata to your new irods object.
 
 ```
-### PUT THE LOCAL FOLDER "PROJECT_1" IN THE IRODS FOLDER "MY_PROJECT" AND ADD METADATA
+## PUT THE LOCAL FOLDER "PROJECT_1" IN THE IRODS FOLDER "MY_PROJECT" AND ADD METADATA
 $ ./easicmd.py push PROJECT_1
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/MY_PROJECT                             
                                /lbbeZone/home/gdebaecker/irods_test                                   
@@ -51,11 +50,11 @@ $ ils -r MY_PROJECT
 
 ![screenshot/push_data.webm.gif](screenshot/push_data.webm.gif)
 
-### PULL : GET BACK DATA FROM IRODS 
+## PULL : GET BACK DATA FROM IRODS 
 To get back data from irods you have to give **a type ( [-f] for a file and [-C] for a folder )** and the **local path** where you want to download the data. 
 If you don't give a path, the script will scan all your local data from the root-folder and ask you where you want to put it (it can take some time if you have many folder).
 ```
-### PUT THE IRODS FOLDER "PROJECT_2" IN THE LOCAL FOLDER "MY_LOCAL_PROJECT"
+## PUT THE IRODS FOLDER "PROJECT_2" IN THE LOCAL FOLDER "MY_LOCAL_PROJECT"
 $ ./easicmd.py pull -C MY_LOCAL_PROJECT/
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/MY_PROJECT/PROJECT_2                           
                                /lbbeZone/home/gdebaecker/irods_test                                   
@@ -78,7 +77,7 @@ Processing file.fastq - 0.000 MB   2021-11-03.17:35:48
 $ls MY_LOCAL_PROJECT
 PROJECT_2/
 
-### PUT THE CONTAIN OF IRODS FOLDER "PROJECT_2" IN THE LOCAL FOLDER "MY_LOCAL_PROJECT"
+## PUT THE CONTAIN OF IRODS FOLDER "PROJECT_2" IN THE LOCAL FOLDER "MY_LOCAL_PROJECT"
 $ ./easicmd.py pull -C MY_LOCAL_PROJECT/
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/MY_PROJECT/PROJECT_2
 irods file (tap tab) : %
@@ -89,7 +88,7 @@ irods file (tap tab) : %
 $ls MY_LOCAL_PROJECT
 file_bis.r  file.fasta  file.fastq
 
-### DOWNLOAD ONE SPECIFIC FAST5 IRODS FILE IN MY CURRENT LOCAL FOLDER
+## DOWNLOAD ONE SPECIFIC FAST5 IRODS FILE IN MY CURRENT LOCAL FOLDER
 $./easicmd.py pull -f .
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/irods_test/raw_data/fast5
 irods file (tap tab) :FAL56006_29db37dd_251.fast5
@@ -107,7 +106,7 @@ FAL56006_29db37dd_251.fast5
 
 ![screenshot/pull_data.webm.gif](screenshot/pull_data.webm.gif)
 
-### SYNCHRO : SYNCHRONIZE MODIFIED DATA FROM A LOCAL FOLDER WITH IRODS
+## SYNCHRO : SYNCHRONIZE MODIFIED DATA FROM A LOCAL FOLDER WITH IRODS
 This command take as argument the path to a local folder you want to synchronize with irods and optionally a path in irods where you xwant to synchronise the folder. If the folder is not already on irods it will be created at the root (/zone/home/user) by default or where you give the path and synchronize using rsync.
 **If you have already put the folder in irods (with push or synchro) you don't need to give an irods path as the script will find it and do the synchronisation .**
 This command can be use when you create a new project and you know that it will often be modified. This command calculate the sha256 of the local file and look for their present in the icat, if they're not in the icat (the file doesn't exist yet in irods or had been edited in local) the file is sent to irods
@@ -115,7 +114,7 @@ This command can be use when you create a new project and you know that it will 
 This command has been written to be associated with [when-changed](https://github.com/joh/when-changed) : every time a change is detected in your folder by *when-changed* it runs the command synchro on your folder.
 
 ```
-### SYNCHRONISE THE LOCAL FOLDER "Nanoplot" in irods folder "PROJECT_ASSELUS/ONT_READS"
+## SYNCHRONISE THE LOCAL FOLDER "Nanoplot" in irods folder "PROJECT_ASSELUS/ONT_READS"
 
 $ ils
 /lbbeZone/home/gdebaecker:
@@ -134,7 +133,7 @@ $ ils ./PROJECT_ASSELUS/ONT_READS/Nanoplot/
   C- /lbbeZone/home/gdebaecker/PROJECT_ASSELUS/ONT_READS/Nanoplot/QC
 
 
-### NOW WE MODIFY OUR LOCAL FOLDER AND WANT TO SYNCHRONISE IT WITH THE ONE IN IRODS
+## NOW WE MODIFY OUR LOCAL FOLDER AND WANT TO SYNCHRONISE IT WITH THE ONE IN IRODS
 $ cp -r /beegfs/data/gdebaecker/QC* /beegfs/home/gdebaecker/irule/Nanoplot/
 
 $ ls Nanoplot/
@@ -152,7 +151,7 @@ $ ils ./PROJECT_ASSELUS/ONT_READS/Nanoplot/
 
 ```
 
-### IMKDIR : CREATE AN IRODS WITHOUT KNOWING THE FULL TREE VIEW
+## IMKDIR : CREATE AN IRODS WITHOUT KNOWING THE FULL TREE VIEW
 When you want to create a new irods folder without knowing the full tree view. It had the "-p" option by default, so you can create parents folder while creating a folder.
 ```
 $ ils -r 
@@ -175,11 +174,11 @@ $ ils /lbbeZone/home/gdebaecker/irods_test/test_C-test/raw_test/raw_test2/
 
 ![screenshot/imkdir.webm.gif](screenshot/imkdir.webm.gif)
 
-### IRM : REMOVE DATA FROM IRODS
+## IRM : REMOVE DATA FROM IRODS
 When you no longer need a data on irods, or you need to make some place, you can remove them by using *irm*. This command take as argument the type of the irods data you want to remove and then with the autocompletion you can choose which data you want to remove. You can use "*" to remove several irods objects.
 
 ```
-### REMOVE ALL THE ".r" file from the "MY_project" irods folder
+## REMOVE ALL THE ".r" file from the "MY_project" irods folder
 $ ils ./MY_PROJECT/
 /lbbeZone/home/gdebaecker/MY_PROJECT:
   file_bis_2.r
@@ -224,12 +223,12 @@ $ ils
 
 ![screenshot/irm_data.webm.gif](screenshot/irm_data.webm.gif)
 
-### ADD_META : ADD METADATA ASSOCIATED WITH AN OBJECT ON IRODS
+## ADD_META : ADD METADATA ASSOCIATED WITH AN OBJECT ON IRODS
 Adding metadata to your irods objects is important and useful as irods is *originally* thought to be metadata based and not base on tree view. This metadata will be then used to search for your data on irods. If you didn't add metadata to your object when you put it in irods you can add then later on with add_meta. This command take as argument an option ([-f]/[-C]). If you don't give one, you will be asked to choose an option that can be **[f]** for an irods file and **[C]** for an irods folder, and then you can select your irods object with the autocompletion. It's a while loop, so you can add all your metadata at once, to stop it just left the *attribute* empty.
 You can use autocompletion for this command so if you reuse attribute it's more easy and less error-prone. If you want to gain time and doesn't need the autocompletion you can commant the line about attribute in ADD_META(). 
 
 ```
-### ADD METADATA TO IRODS FOLDER "sr_aselus"
+## ADD METADATA TO IRODS FOLDER "sr_aselus"
 $ ./easicmd.py add_meta 
 add metadata to folder (C) or file (f) : C
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/sr_aselus
@@ -265,11 +264,11 @@ units:
 
 ![screenshot/add_meta.webm.gif](screenshot/add_meta.webm.gif)
 
-### RM_META : REMOVING METADATA ASSOCIATED WITH AN OBJECT ON IRODS
+## RM_META : REMOVING METADATA ASSOCIATED WITH AN OBJECT ON IRODS
 If you made a mistake while adding metadata, you can remove them with the command rm_meta. This command take as argument an option ([-f] or [-C]). If you did not give one, you will be asked to choose an option that can be **[f]** for an irods file and **[C]** for an irods folder, and then you can select your irods object with the autocompletion.
 
 ```
-### REMOVE METADATA FROM IRODS FOLDER "sr_aselus"
+## REMOVE METADATA FROM IRODS FOLDER "sr_aselus"
 ## REMOVE THE "species" METADATA
 $ imeta ls -C sr_aselus/
 AVUs defined for collection /lbbeZone/home/gdebaecker/sr_aselus:
@@ -314,7 +313,7 @@ None
 
 ![screenshot/irm_meta.webm.gif](screenshot/irm_meta.webm.gif)
 
-### SHOW_META : SHOW ALL THE METADATA ASSOCIATED WITH AN OBJECT ON IRODS
+## SHOW_META : SHOW ALL THE METADATA ASSOCIATED WITH AN OBJECT ON IRODS
 If you want to know the metadata associated with an irods object, you can use the command show_meta. This command takes as argument an option that can be **[f]** for an irods file and **[C]** for an irods folder, and then you can select your irods object with the autocompletion.
 ```
 $ ./easicmd.py show_meta -C
@@ -333,13 +332,13 @@ units:
 
 ![screenshot/show_meta.webm.gif](screenshot/show_meta.webm.gif)
 
-### SEARCH_BY_META : SEARCH FOR IRODS OBJECTS (FOLDER/FILE) BASED ON THE METADATA (NOT WORKING YET WITH PYTHON API)
+## SEARCH_BY_META : SEARCH FOR IRODS OBJECTS (FOLDER/FILE) BASED ON THE METADATA (NOT WORKING YET WITH PYTHON API)
 
 If you have associated metadata to your object, you can find them later by making query based on this metadata. The command *search_by_meta* take as argument an option that can be **[f]** for an irods file and **[C]** for an irods folder, and then ask you which attributes/values you want to query helped with the autocompletion. 
 The script create a dictionary where the key are the attributes and the values are the values(metadata) associates with this attribute, so you can't ask for attributes that do not exist or values not associates with an attribute.
 
 ```
-###SEARCH ALL THE IRODS FOLDER THAT HAVE THE ATTRIBUTE "technology" CREATED BEFORE  2020
+##SEARCH ALL THE IRODS FOLDER THAT HAVE THE ATTRIBUTE "technology" CREATED BEFORE  2020
 ./easicmd.py search_by_meta -C
 attribute:  technology
               auteur         
@@ -364,11 +363,11 @@ collection: /lbbeZone/home/gdebaecker/sr_aselus
 
 ![screenshot/search_meta.webm.gif](screenshot/search_meta.webm.gif)
 
-### SEARCH_NAME : SEARCH FOR IRODS OBJECT BASED ON (PARTS) OF THE OBJECT NAME
+## SEARCH_NAME : SEARCH FOR IRODS OBJECT BASED ON (PARTS) OF THE OBJECT NAME
 If you forget to associated metadata to your object, you can find them later by making query based on their name or a part of it. The command *search_name* take as argument an option that can be **[f]** for an irods file and **[C]** for an irods folder, and then you will be asked to give your query where **%** can be use as a wildcard.
 
 ```
-### FIND ALL THE ".fast5" FILES ON IRODS
+## FIND ALL THE ".fast5" FILES ON IRODS
 $ ./easicmd.py search_name -f
 your query(% as *) : %.fast5
 /lbbeZone/home/gdebaecker/irods_test/raw_data/FAL56006_29db37dd_253.fast5
@@ -379,7 +378,7 @@ your query(% as *) : %.fast5
 /lbbeZone/home/gdebaecker/irods_test/raw_data/fast5/FAL56006_29db37dd_25.fast5
 /lbbeZone/home/gdebaecker/irods_test/test_C-test/raw_test/raw_test3/FAL56006_29db37dd_253.fast5
 
-###FIND ALL THE "fastQ" FOLDER IN IRODS
+##FIND ALL THE "fastQ" FOLDER IN IRODS
 $ ./easicmd.py search_name -C
 your query (you can use *): *fastQ
 /lbbeZone/home/gdebaecker/irods_test/raw_data/UNICORN_AND_DRAGON/fastQ
@@ -391,7 +390,7 @@ your query (you can use *): *fastQ
 
 ![screenshot/search_name.webm.gif](screenshot/search_name.webm.gif)
 
-### IDUSH : AN IRODS EQUIVALENT TO du -sh  
+## IDUSH : AN IRODS EQUIVALENT TO du -sh  
 If you want to know the size of a folder on irods you can use idush. It makes the sum of the size of all the irods files inside an irods folder and print it. If you don't know if you will have enough place on your disk before the download, you can verify it with idush.
 
 ```
@@ -409,11 +408,11 @@ ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/irods_test/raw_dat
 
 ![screenshot/idush.webm.gif](screenshot/idush.webm.gif)
 
-### ICHMOD : SHARE YOUR DATA DIRECTLY IN IRODS
+## ICHMOD : SHARE YOUR DATA DIRECTLY IN IRODS
 With this command you can give (or remove with *null*) write/read/owner right to another iRODS user or group. You will be ask if you want to give the acces from a collection or a file and have to choose it. Then if you want to give acces to a user or a group and choose it with the autocompletion. Finally you will have to choose hich right you want to give (read/write/own/remove).
 
 ```
-### GIVE WRITE PERMISSION OVER PROJECT_1 TO COLLABORATOR_1
+## GIVE WRITE PERMISSION OVER PROJECT_1 TO COLLABORATOR_1
 $ ./easicmd.py ichmod
 Give permission for a folder (C) or file (f) : C
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/Project_1
@@ -432,7 +431,7 @@ which right : write
                own          
                remove/null  
 
-### REMOVE RIGHT OVER PROJECT_X TO TRAITOR GROUP
+## REMOVE RIGHT OVER PROJECT_X TO TRAITOR GROUP
 $ ./easicmd.py ichmod
 Give permission for a folder (C) or file (f) : C
 ifolder (empty = /zone/home/user ): /lbbeZone/home/gdebaecker/Project_X
@@ -458,7 +457,7 @@ which right : remove/null
 
 ![screenshot/ichmod.webm.gif](screenshot/ichmod.webm.gif)
 
-### EDITING THE AUTOCOMPLETION DICTIONARY
+## EDITING THE AUTOCOMPLETION DICTIONARY
 The autocompletion dictionary is store in your home as a pickle file (.irods_metadata_local_save.pkl). It contain the python dictionary composed of your IRODS attributes as key and your IRODS values as ... value in a list.
 You can edit it with this function, you can create a new key/attribut and add values associated with it, modifying the list of value associated with an already existing key/attribute (remove or add value) and erase a key/attribut with all its associated value.
 
@@ -477,7 +476,7 @@ You can edit it with this function, you can create a new key/attribut and add va
 
 ![screenshot/editing_remove.webm.gif](screenshot/editing_remove.webm.gif)
 
-### ADD A NEW USER
+## ADD A NEW USER
 If you have several irods accounts (for example on several zones) you can add them in easicmd and switch from one to the other easily.
 As with the first use, you will have to fill in the configuration information for the irods account (host, port, user, zone and password). 
 
@@ -504,7 +503,7 @@ new user create
 **With the GUI**:
 ![screenshot/new_user.gif](screenshot/new_user.gif)
 
-### SWITCH BETWEEN USERS
+## SWITCH BETWEEN USERS
 
 
 
@@ -525,7 +524,7 @@ switch to rods_tempZone_5590
 
 
 
-### ADD TO THE LIST OF COLLECTION AN ADDITIONAL PATH (only with legacy version)
+## ADD TO THE LIST OF COLLECTION AN ADDITIONAL PATH (only with legacy version)
 If you're using an irods folder that isn't descendants of your irods home it won't show by default with easicmd. For that you need to add the full path to this folder by using the command easicmd.py **add_path** or use the **add additional path** wih the gui. These commands can be usefull if your working on a project with other people and have a commun folder not in your home. Additionally, if you have a shared folder, you can use this command to update the folder list. To improve performance, the folder list is stored in a .pkl file [~/.irods_collection_save.pkl] so that it doesn't have to be recalculated every time the command is run. However, this can be a limitation when multiple users need access to the same folder list. To overcome this limitation, you can create a symlink for each user from their local ~/.irods_collection_save.pkl file to a common file that can be accessed by all users.
 
 
