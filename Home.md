@@ -1,2 +1,2 @@
-### Welcome to the  wiki for EASy-Irods-CoMmanDs (easicmd).
+# Welcome to the EASy-Irods-CoMmanDs (easicmd)'s wiki.
 Easicmd is a user-friendly Python script that provides a graphical interface for interacting with irods. It simplifies the usage of icommands by generating intuitive commands, making it ideal for new users or individuals who prefer a graphical interface over the command line. With Easicmd, you can effortlessly perform common tasks such as uploading and downloading data from irods, creating directories, managing metadata, searching for data by name or metadata, and retrieving essential information like directory size. Additionally, it streamlines the process of sharing data access with other users or groups. Enjoy a hassle-free irods experience with Easicmd!
